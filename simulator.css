@@ -1,0 +1,367 @@
+/* ---------- Font: Inter (bundled, variable weight) ---------- */
+@font-face {
+  font-family: "Inter";
+  src: url("fonts/InterVariable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ---------- Themes ---------- */
+:root,
+html[data-theme="dark"] {
+  --bg: #0b0d12;
+  --panel: #14161c;
+  --panel-2: #171a21;
+  --border: #262a33;
+  --border-strong: #3a4152;
+  --text: #e8eaf0;
+  --muted: #8b91a3;
+  --accent: #3b82f6;
+  --accent-2: #9333ea;
+  --accent-soft: #1d2b4a;
+  --accent-text: #aecbfa;
+  --input-bg: #0e1015;
+  --dot: #1d212b;
+  --card-shadow: none;
+}
+
+html[data-theme="light"] {
+  --bg: #eef0f6;
+  --panel: #ffffff;
+  --panel-2: #f6f7fb;
+  --border: #e1e4ee;
+  --border-strong: #c3c9d9;
+  --text: #171a23;
+  --muted: #5e6577;
+  --accent: #3b82f6;
+  --accent-2: #9333ea;
+  --accent-soft: #e4edff;
+  --accent-text: #2456b3;
+  --input-bg: #f1f3f8;
+  --dot: #d7dbe7;
+  --card-shadow: 0 1px 2px rgba(23, 26, 35, 0.05);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+body,
+#toolbar, #sidebar, #hint,
+.urlbox, .icon-btn, .zoombox, .device-btn {
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+svg { width: 16px; height: 16px; flex-shrink: 0; }
+
+/* ---------- Toolbar ---------- */
+#toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 10;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-right: 8px;
+}
+.logo-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.4);
+}
+.brand-name {
+  font-weight: 650;
+  font-size: 14px;
+  letter-spacing: -0.2px;
+  white-space: nowrap;
+}
+
+.divider {
+  width: 1px;
+  height: 24px;
+  background: var(--border);
+}
+
+/* URL pill */
+.urlbox {
+  flex: 1;
+  min-width: 220px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--input-bg);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 4px 4px 4px 14px;
+}
+.urlbox:focus-within { border-color: var(--accent); }
+.url-globe { color: var(--muted); }
+.urlbox input {
+  flex: 1;
+  background: transparent;
+  border: 0;
+  outline: none;
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+}
+#goBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 0;
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+}
+#goBtn:hover { filter: brightness(1.12); }
+#goBtn svg { width: 14px; height: 14px; }
+
+/* Icon buttons */
+.icon-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+.icon-btn:hover { background: var(--panel-2); color: var(--text); border-color: var(--border-strong); }
+
+/* Theme toggle: show the icon of the mode you switch TO */
+html[data-theme="dark"] .icon-moon { display: none; }
+html[data-theme="light"] .icon-sun { display: none; }
+
+/* Zoom */
+.zoombox {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 0 4px 0 10px;
+  height: 34px;
+  color: var(--muted);
+}
+.zoombox select {
+  background: transparent;
+  border: 0;
+  outline: none;
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  height: 100%;
+  cursor: pointer;
+}
+.zoombox select option { background: var(--panel); color: var(--text); }
+
+/* Screenshot (primary) */
+#shotBtn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  padding: 0 14px;
+  border-radius: 9px;
+  border: 0;
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 550;
+  cursor: pointer;
+  box-shadow: 0 2px 10px rgba(59, 130, 246, 0.35);
+}
+#shotBtn:hover { filter: brightness(1.1); }
+
+/* ---------- Layout: stage + right sidebar ---------- */
+#content {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+}
+
+#stage {
+  flex: 1;
+  overflow: auto;
+  display: flex;
+  justify-content: center;
+  padding: 36px 24px;
+  background-image: radial-gradient(var(--dot) 1.2px, transparent 1.2px);
+  background-size: 22px 22px;
+  transition: background-color 0.25s ease;
+}
+
+#stageInner { transform-origin: top center; }
+
+#deviceWrap { position: relative; }
+
+/* soft floor shadow under the mockup */
+#device { filter: drop-shadow(0 30px 45px rgba(0, 0, 0, 0.45)); }
+html[data-theme="light"] #device { filter: drop-shadow(0 24px 40px rgba(23, 26, 35, 0.3)); }
+
+/* landscape: rotate the whole mockup, content is counter-rotated in JS */
+#deviceWrap.rotated #device {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) rotate(-90deg);
+}
+
+#deviceLabel {
+  text-align: center;
+  margin-top: 22px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* Cosmic-orange color variant for the iPhone 17 family
+   (follows the devices.css device-[color] pattern) */
+.device-iphone-14-pro.device-orange .device-frame {
+  border-color: #a34c12;
+  box-shadow: inset 0 0 4px 2px #ffc59a, inset 0 0 0 6px #e8762d;
+}
+.device-iphone-14-pro.device-orange .device-btns,
+.device-iphone-14-pro.device-orange .device-btns::after,
+.device-iphone-14-pro.device-orange .device-btns::before,
+.device-iphone-14-pro.device-orange .device-power {
+  background: #d96a20;
+}
+
+/* the website inside the mockup screen */
+#screenHolder { overflow: hidden; }
+#screen {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border: 0;
+  background: #fff;
+  transform-origin: top left;
+}
+
+/* ---------- Sidebar: device grid ---------- */
+#sidebar {
+  width: 290px;
+  flex-shrink: 0;
+  overflow-y: auto;
+  background: var(--panel);
+  border-left: 1px solid var(--border);
+  padding: 16px 14px 28px;
+}
+
+#sidebar h3 {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11px;
+  font-weight: 650;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  color: var(--muted);
+  margin: 20px 4px 10px;
+}
+#sidebar h3::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+#sidebar h3:first-child { margin-top: 2px; }
+
+.device-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+}
+
+.device-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
+  padding: 5px 3px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--panel-2);
+  color: var(--muted);
+  cursor: pointer;
+  font: inherit;
+  text-align: center;
+  box-shadow: var(--card-shadow);
+  transition: border-color 0.12s, transform 0.12s, background 0.12s;
+}
+.device-btn:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-1px);
+  color: var(--text);
+}
+.device-btn .d-name {
+  font-size: 10px;
+  font-weight: 550;
+  color: var(--text);
+  line-height: 1.2;
+  word-break: break-word;
+}
+
+.device-btn.active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+.device-btn.active .d-name { color: var(--text); }
+
+/* ---------- Footer hint ---------- */
+#hint {
+  padding: 8px 16px;
+  font-size: 12px;
+  color: var(--muted);
+  background: var(--panel);
+  border-top: 1px solid var(--border);
+}
+
+/* ---------- Screenshot flash effect ---------- */
+@keyframes flash {
+  0% { opacity: 1; }
+  100% { opacity: 0; }
+}
+.flash::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: #fff;
+  animation: flash 0.35s ease-out forwards;
+  pointer-events: none;
+  z-index: 99;
+}
